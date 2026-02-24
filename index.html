@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>LARVAE Geometric Simulation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      font-family: sans-serif;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    #sidebar {
+      width: 250px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    #canvas-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #canvas-container {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    button {
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    #canvas-container {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+  <!-- Javascript Clipper (clipper-lib) -->
+  <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+  <!-- Project Scripts -->
+  <script src="geom.js"></script>
+  <script src="models.js"></script>
+  <script src="sketch.js"></script>
+</head>
+
+<body>
+  <div id="sidebar">
+    <h2>LARVAE Control Panel</h2>
+    <div class="control-group">
+      <label for="input-n">N (Coverage Pieces):</label>
+      <input type="number" id="input-n" value="46" min="1" max="200">
+    </div>
+    <div class="control-group">
+      <label for="input-k">k (Extra Pieces):</label>
+      <input type="number" id="input-k" value="20" min="0" max="100">
+    </div>
+    <div class="control-group">
+      <label for="select-bowl">BOWL Shape:</label>
+      <select id="select-bowl">
+        <option value="quarter-circle">Quarter Circle</option>
+        <option value="circle">Full Circle</option>
+        <option value="square">Square</option>
+        <option value="triangle">Triangle</option>
+        <option value="hexagon">Hexagon</option>
+      </select>
+    </div>
+    <button id="btn-start">Start Simulation</button>
+  </div>
+  <div id="canvas-wrapper">
+    <div id="canvas-container"></div>
+  </div>
+</body>
+
+</html>
